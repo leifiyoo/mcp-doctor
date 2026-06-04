@@ -1,0 +1,14 @@
+name: mcp-doctor
+description: Diagnose MCP servers for protocol health, tool quality, and security risks.
+inputs:
+  config:
+    description: Path to mcp-doctor JSON configuration.
+    required: false
+    default: mcp-doctor.json
+  fail-below:
+    description: Minimum acceptable grade.
+    required: false
+    default: C
+runs:
+  using: node20
+  main: ../dist/action/index.js

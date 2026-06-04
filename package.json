@@ -1,0 +1,46 @@
+{
+  "name": "mcp-doctor",
+  "version": "0.1.0",
+  "description": "Diagnose MCP servers for protocol health, tool quality, security risks, and documentation readiness",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "vitest run --pool threads --maxWorkers 1 --no-file-parallelism --exclude dist/**",
+    "dev": "tsx src/cli.ts",
+    "build": "tsc",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mcp-doctor": "dist/src/cli.js"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "execa": "^9.6.1",
+    "kleur": "^4.1.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  },
+  "files": [
+    "dist/src/**",
+    "dist/action/**",
+    "action/action.yml",
+    "README.md",
+    "LICENSE",
+    "docs/**"
+  ]
+}
